@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SYNTH-EDGE | Immersive Sound</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800;900&amp;family=Manrope:wght@300;400;500;600;700;800&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed-dim": "#ebb2ff",
+                    "surface-dim": "#131313",
+                    "on-tertiary": "#00363a",
+                    "secondary": "#ebb2ff",
+                    "on-background": "#e5e2e1",
+                    "background": "#131313",
+                    "inverse-on-surface": "#313030",
+                    "on-error": "#690005",
+                    "primary-fixed": "#79ff5b",
+                    "inverse-primary": "#106e00",
+                    "on-primary-container": "#107100",
+                    "on-tertiary-fixed": "#002022",
+                    "outline": "#85967c",
+                    "tertiary-fixed-dim": "#00dbe9",
+                    "on-primary-fixed": "#022100",
+                    "on-surface-variant": "#baccb0",
+                    "tertiary-container": "#55f2ff",
+                    "on-surface": "#e5e2e1",
+                    "surface-container-high": "#2a2a2a",
+                    "surface-variant": "#353534",
+                    "surface": "#131313",
+                    "outline-variant": "#3c4b35",
+                    "primary": "#efffe3",
+                    "surface-container-highest": "#353534",
+                    "surface-container": "#201f1f",
+                    "secondary-fixed": "#f8d8ff",
+                    "primary-container": "#39ff14",
+                    "inverse-surface": "#e5e2e1",
+                    "tertiary-fixed": "#7df4ff",
+                    "surface-tint": "#2ae500",
+                    "error-container": "#93000a",
+                    "on-secondary": "#520072",
+                    "surface-container-low": "#1c1b1b",
+                    "primary-fixed-dim": "#2ae500",
+                    "error": "#ffb4ab",
+                    "on-error-container": "#ffdad6",
+                    "secondary-container": "#b600f8",
+                    "tertiary": "#ecfdff",
+                    "on-tertiary-container": "#006c73",
+                    "surface-bright": "#3a3939",
+                    "surface-container-lowest": "#0e0e0e",
+                    "on-secondary-fixed": "#320047",
+                    "on-secondary-container": "#fff6fc",
+                    "on-tertiary-fixed-variant": "#004f54",
+                    "on-primary": "#053900",
+                    "on-secondary-fixed-variant": "#74009f",
+                    "on-primary-fixed-variant": "#095300"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Space Grotesk"],
+                    "body": ["Manrope"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(42, 42, 42, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(57, 255, 20, 0.1);
+        }
+        .glow-hover:hover {
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.3);
+        }
+        .text-glow {
+            text-shadow: 0 0 10px rgba(57, 255, 20, 0.5);
+        }
+        ::-webkit-scrollbar {
+            height: 4px;
+            width: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #39ff14;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="fixed top-0 left-0 w-full z-50 bg-transparent backdrop-blur-xl dark:bg-[#131313]/80">
+<div class="flex justify-between items-center w-full px-8 py-6 max-w-screen-2xl mx-auto">
+<div class="text-2xl font-black tracking-tighter text-[#efffe3] font-headline">
+                SYNTH-EDGE
+            </div>
+<div class="hidden md:flex gap-10">
+<a class="font-headline tracking-tighter uppercase text-[#39FF14] font-bold border-b-2 border-[#39FF14] pb-1" href="#">Tech Specs</a>
+<a class="font-headline tracking-tighter uppercase text-[#e5e2e1] opacity-70 hover:opacity-100 transition-opacity" href="#">Audio Engine</a>
+<a class="font-headline tracking-tighter uppercase text-[#e5e2e1] opacity-70 hover:opacity-100 transition-opacity" href="#">The Lab</a>
+<a class="font-headline tracking-tighter uppercase text-[#e5e2e1] opacity-70 hover:opacity-100 transition-opacity" href="#">Shop</a>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-on-surface hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined">shopping_cart</span>
+</button>
+<button class="bg-gradient-to-br from-primary-fixed to-primary-container text-on-primary font-headline font-bold uppercase tracking-widest px-6 py-2 rounded-md transition-transform active:scale-95 shadow-[0_0_15px_rgba(57,255,20,0.4)]">
+                    Pre-Order
+                </button>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center justify-center pt-24 px-8 overflow-hidden">
+<div class="absolute inset-0 z-0 overflow-hidden">
+<div class="absolute top-1/4 -left-1/4 w-[600px] h-[600px] bg-secondary-container opacity-10 blur-[120px] rounded-full"></div>
+<div class="absolute bottom-1/4 -right-1/4 w-[600px] h-[600px] bg-primary-container opacity-10 blur-[120px] rounded-full"></div>
+</div>
+<div class="container mx-auto relative z-10 grid lg:grid-cols-2 gap-12 items-center">
+<div class="text-center lg:text-left">
+<span class="font-label text-[12px] tracking-[0.3em] text-primary-container uppercase mb-4 block">Engineered for Victory</span>
+<h1 class="font-headline text-6xl md:text-8xl font-black tracking-tighter leading-none mb-6">
+                    IMMERSIVE SOUND.<br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-container to-secondary">ULTIMATE POWER.</span>
+</h1>
+<p class="text-on-surface-variant max-w-xl mx-auto lg:mx-0 text-lg mb-10 leading-relaxed">
+                    Experience the next evolution in acoustic engineering. The SYNTH-EDGE series combines zero-latency wireless tech with custom 50mm beryllium drivers.
+                </p>
+<div class="flex flex-col sm:flex-row gap-6 justify-center lg:justify-start">
+<button class="bg-gradient-to-br from-primary-fixed to-primary-container text-on-primary px-10 py-4 font-headline font-bold uppercase tracking-widest rounded-md glow-hover transition-all">Buy Now</button>
+<button class="border border-primary-container/40 hover:bg-primary-container/10 px-10 py-4 font-headline font-bold uppercase tracking-widest rounded-md transition-all">Explore Features</button>
+</div>
+</div>
+<div class="relative flex justify-center items-center">
+<div class="absolute w-[120%] h-[120%] bg-radial-gradient from-primary-container/20 to-transparent blur-3xl rounded-full"></div>
+<img alt="SYNTH-EDGE Pro Gaming Headset" class="w-full max-w-2xl transform hover:rotate-2 hover:scale-105 transition-transform duration-700 ease-out z-10 drop-shadow-[0_25px_50px_rgba(0,0,0,0.8)]" data-alt="Modern high-end gaming headset with glowing green neon accents floating in a dark studio setting with cinematic rim lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6Za4bdY8iOxXZtsijNopphbtTMAOdHzBcTXBDfX1MhiBROKD84eLNHUjw4TuP316YdtinVOqs_tjtwx7qrnhyB15Fpvczh0VheXKEOqSrltMc48gHaD16e_K-LlZ3M6_9JeMbULzROYzFmBeY87WdB1vZTVPKV-27tYVuBInhu7sFAsINckfcJ5H_Ctm_1vPjluxtIbuLht_7ZMAze7DYbbFWjP66n79pBRV411FC8O0-Ffxxzqi2hwov0mfgegplvzZY-AMdS-nO"/>
+</div>
+</div>
+</section>
+<!-- Product Showcase (Horizontal Scroll) -->
+<section class="py-24 bg-surface-container-low overflow-hidden">
+<div class="px-8 mb-12 flex justify-between items-end max-w-7xl mx-auto">
+<div>
+<h2 class="font-headline text-4xl font-bold tracking-tighter uppercase">The Edge Series</h2>
+<div class="h-1 w-24 bg-primary-container mt-2"></div>
+</div>
+<div class="flex gap-4">
+<button class="p-2 border border-outline-variant rounded-full hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined">chevron_left</span></button>
+<button class="p-2 border border-outline-variant rounded-full hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined">chevron_right</span></button>
+</div>
+</div>
+<div class="flex gap-8 px-8 overflow-x-auto pb-12 snap-x scrollbar-hide">
+<!-- Product Card 1 -->
+<div class="min-w-[320px] bg-surface-container-high p-6 rounded-xl snap-center group border border-transparent hover:border-primary-container/20 transition-all">
+<div class="relative mb-6 overflow-hidden rounded-lg aspect-square bg-surface">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Matte black wireless gaming headphones on a dark surface with sharp green light reflections" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsD7PYIr4SXfrVlje2w_FMVzYsFsiP9Y65tkiqeWRBwhOL6tSEED0-L0b5lCtFGkPsmlP-CC_s2nJniKhhQJ_CbuPv-3-4WQbwuCF6tafR4fjtFz375nZlFE4NhEHXkSMhwvxelFG00kwdQwYunWo-kstBCkJsV1JcZiMjFlAUNemeBNFedPFFhOfoEbuF9m-VJ0S_sdXFExv1yOJhygvm9tylo6Q7q8wXwnMNEvNZag9B-DYe5ZO0NnQdacVndmWuAglqI2DLVKMb"/>
+</div>
+<div class="flex justify-between items-center mb-2">
+<span class="font-label text-[10px] uppercase tracking-widest text-primary-container bg-primary-container/10 px-2 py-0.5 rounded">Wireless</span>
+<div class="flex text-primary-container scale-75">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<h3 class="font-headline text-xl font-bold mb-4">EDGE X-LITE</h3>
+<div class="flex justify-between items-center">
+<span class="text-2xl font-black text-on-surface">$149.00</span>
+<button class="bg-surface-container-highest p-3 rounded-full hover:bg-primary-container hover:text-on-primary transition-all">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+</button>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="min-w-[320px] bg-surface-container-high p-6 rounded-xl snap-center group border border-transparent hover:border-primary-container/20 transition-all">
+<div class="relative mb-6 overflow-hidden rounded-lg aspect-square bg-surface">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Professional grade studio headphones with leather earcups and silver metallic details" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAyrkMTdbmaFM3Ur6_OiG132GbZuynL7PzD8n1BAg2sv8oH-Qx_dsyQs5A60M2KLQdyzH8Cp1O9l75UWQufZsXqY62F5mjgTHYylSwousUfQyPD3X8Bd3KbxBMjqeQKFaGI5jHmb2e3CIZ1X3z22tOkwlkY2-Fr1UTsdabAeux5ISMAW2VvIVeoeuIH9jEB_F6XEk0f9wOjPh7Sx__FMxub91-yHDPgpnoZsf0WQjvorU-Fkmo4Tz2QaH-qKcixBbC_9-lR6FWabj8"/>
+</div>
+<div class="flex justify-between items-center mb-2">
+<span class="font-label text-[10px] uppercase tracking-widest text-secondary bg-secondary/10 px-2 py-0.5 rounded">Pro Audio</span>
+<div class="flex text-primary-container scale-75">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">star</span>
+</div>
+</div>
+<h3 class="font-headline text-xl font-bold mb-4">EDGE MASTER</h3>
+<div class="flex justify-between items-center">
+<span class="text-2xl font-black text-on-surface">$299.00</span>
+<button class="bg-surface-container-highest p-3 rounded-full hover:bg-primary-container hover:text-on-primary transition-all">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+</button>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="min-w-[320px] bg-surface-container-high p-6 rounded-xl snap-center group border border-transparent hover:border-primary-container/20 transition-all">
+<div class="relative mb-6 overflow-hidden rounded-lg aspect-square bg-surface">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Futuristic white gaming headset with purple neon glow and sleek minimal design" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtACfqopJ4Z8XhqXqs0jpqpIobfNh7G4t8COBGEQtykgsFZ6EA1CmkgLU106aIWYa_BhHQwGwvftB1NNF6UJcLOquzxxc-MI8eSfaW8D3crcXwmiVmoeNGpnsKRNGEE6nse0GhE4kZMmQKCj8ta-9hgPmh79s_9eq9HZP7Qf73whl_7BbrLu86K5y7Z1_qDEZGT68iKFdnhKnQSd-wCrAWwVnzVpxCT2rwhZzPAKZXQajAZ8KlWn338omsyTb3EQvfxyoGeBN6TKMv"/>
+</div>
+<div class="flex justify-between items-center mb-2">
+<span class="font-label text-[10px] uppercase tracking-widest text-tertiary-container bg-tertiary-container/10 px-2 py-0.5 rounded">E-Sports</span>
+<div class="flex text-primary-container scale-75">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<h3 class="font-headline text-xl font-bold mb-4">EDGE PHANTOM</h3>
+<div class="flex justify-between items-center">
+<span class="text-2xl font-black text-on-surface">$199.00</span>
+<button class="bg-surface-container-highest p-3 rounded-full hover:bg-primary-container hover:text-on-primary transition-all">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+</button>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="min-w-[320px] bg-surface-container-high p-6 rounded-xl snap-center group border border-transparent hover:border-primary-container/20 transition-all">
+<div class="relative mb-6 overflow-hidden rounded-lg aspect-square bg-surface">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Over-ear gaming headphones with metallic mesh and heavy duty industrial aesthetics" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNV413ptweyZZDJRftLbe5gLDxbSRu0YcyNoDxEgWJc5rE2eKrkrIL9A6qYXsJRw_0BfJN92azwmmUpDc5MI-_uT-dW5_xxbQ3Ma4lze2YX7IEahNJOj1jViKefNVDWi_O_ohLngjOmkaqDoFWbvpHd3pxVpBaCG5d1txSTCBNVUJnvUiqFniD4pRfFwCv7Fv8LMHTUerum8lPb9y7a1CxnU0RltU_TyXNCs7XtD4s4NJHICchlZmFG3rkp3PbjbET_fUweFfpaN4q"/>
+</div>
+<div class="flex justify-between items-center mb-2">
+<span class="font-label text-[10px] uppercase tracking-widest text-primary-container bg-primary-container/10 px-2 py-0.5 rounded">Ultra-Durability</span>
+<div class="flex text-primary-container scale-75">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<h3 class="font-headline text-xl font-bold mb-4">EDGE TITAN</h3>
+<div class="flex justify-between items-center">
+<span class="text-2xl font-black text-on-surface">$249.00</span>
+<button class="bg-surface-container-highest p-3 rounded-full hover:bg-primary-container hover:text-on-primary transition-all">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Features Bento Grid -->
+<section class="py-24 px-8 max-w-7xl mx-auto">
+<div class="grid md:grid-cols-4 gap-6">
+<div class="glass-card md:col-span-2 md:row-span-2 p-10 rounded-xl relative overflow-hidden group">
+<div class="absolute -right-20 -bottom-20 w-80 h-80 bg-primary-container/10 blur-[80px] rounded-full group-hover:bg-primary-container/20 transition-all"></div>
+<span class="material-symbols-outlined text-5xl text-primary-container mb-6">surround_sound</span>
+<h3 class="font-headline text-3xl font-black mb-4">7.1 DIGITAL SURROUND</h3>
+<p class="text-on-surface-variant leading-relaxed">Pinpoint every footstep, reload, and sound cue with frightening accuracy using our proprietary HRTF spatial audio algorithms.</p>
+<img class="absolute bottom-0 right-0 w-1/2 opacity-20 pointer-events-none grayscale brightness-150" data-alt="Abstract visualization of sound waves and digital frequency patterns in glowing green" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCvYt9vHe_WowJAuhF1EmejSaNfl-WmVvwsFvlAb8rOYKSl3IldZoqDwvq_qkp6n_cTvUI_4fQng3C9TKECSNv4p36B_3f9RjCf4aLBTp7VFq-YEHk_rIQ_7jiSQ6UEYq7d9Yq9A0eQ2zY18xeOHkN6-3RIDu4LYo3rIWqWajQg74uQAqChL9K9yD0HspSFzspIhq09Qiie4Qlkl7R2OT9LYqMEpqE53a7mhI2LhJlgMa2-Q4RXfJ-dnXmjAe0Z6tbub2HWpJZOz63"/>
+</div>
+<div class="glass-card p-8 rounded-xl flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-4xl text-secondary mb-4">hearing</span>
+<h3 class="font-headline text-xl font-bold mb-2">HYBRID ANC</h3>
+<p class="text-on-surface-variant text-sm">Block out the world with 45dB of active noise cancellation.</p>
+</div>
+</div>
+<div class="glass-card p-8 rounded-xl flex flex-col justify-between border-b-2 border-primary-container/20">
+<div>
+<span class="material-symbols-outlined text-4xl text-primary-container mb-4">palette</span>
+<h3 class="font-headline text-xl font-bold mb-2">RGB PULSE</h3>
+<p class="text-on-surface-variant text-sm">Sync with 16.8M colors across your entire gaming ecosystem.</p>
+</div>
+</div>
+<div class="glass-card p-8 rounded-xl flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-4xl text-tertiary-container mb-4">battery_charging_full</span>
+<h3 class="font-headline text-xl font-bold mb-2">100HR POWER</h3>
+<p class="text-on-surface-variant text-sm">Week-long sessions on a single charge. 15min charge = 10hrs.</p>
+</div>
+</div>
+<div class="glass-card p-8 rounded-xl flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-4xl text-on-surface mb-4">bolt</span>
+<h3 class="font-headline text-xl font-bold mb-2">0ms LATENCY</h3>
+<p class="text-on-surface-variant text-sm">Wireless audio that moves as fast as your reflexes.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Display (The Monolith) -->
+<section class="py-32 relative">
+<div class="container mx-auto text-center px-8 relative z-10">
+<h2 class="font-headline text-5xl md:text-7xl font-black mb-12 tracking-tighter uppercase opacity-30">The Core Engine</h2>
+<div class="relative max-w-4xl mx-auto group">
+<div class="absolute inset-0 bg-gradient-radial from-primary-container/30 to-transparent blur-[120px] rounded-full scale-110"></div>
+<img class="relative z-10 mx-auto rounded-3xl mix-blend-screen opacity-90 transition-all duration-1000 group-hover:scale-105" data-alt="Deconstructed view of high-tech headphone components showing internal magnets and voice coils" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3aQIe5w-5ysxfkg5-aG_D_YOHp00NUk07ZBIbdn_LQS-jS1KVucZP2iDIF5YIilFa_L3r4j22meooDNCo0H1I1elUNDzr5TFn61KXYDdZvizfOQydaRnNqLgFR6vpN_c-0YQBpwZCOjDbo8fZgCUwYkqM2XXm3m9MxTmVFlRs7-pm-YHbjTf9pQmTSehgeL9E1tsCbM85gcoUDD6QABP-_zlV8f0jODa9wbLgEYfwuA1NUs9CGTafvKZVG36ddNqDO1LcN1Yz5rb7"/>
+<div class="absolute top-1/2 left-0 -translate-x-1/2 -translate-y-1/2 glass-card p-4 rounded-lg hidden md:block">
+<span class="font-label text-[10px] tracking-widest text-primary-container block mb-1">DRIVER</span>
+<span class="font-headline font-bold">50mm Beryllium</span>
+</div>
+<div class="absolute bottom-1/4 right-0 translate-x-1/2 glass-card p-4 rounded-lg hidden md:block">
+<span class="font-label text-[10px] tracking-widest text-primary-container block mb-1">MIC</span>
+<span class="font-headline font-bold">Studio Grade Uni-Dir</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Technical Specs Table -->
+<section class="py-24 px-8 bg-surface-container-low">
+<div class="max-w-4xl mx-auto">
+<h2 class="font-headline text-4xl font-bold tracking-tighter uppercase mb-12 text-center">Technical Specifications</h2>
+<div class="overflow-hidden rounded-xl border border-outline-variant/30">
+<table class="w-full text-left border-collapse">
+<tbody class="font-body">
+<tr class="border-b border-outline-variant/20 hover:bg-surface-container transition-colors">
+<td class="p-6 font-headline font-bold uppercase tracking-tight text-on-surface-variant w-1/3">Frequency Response</td>
+<td class="p-6 text-on-surface">10Hz - 40,000Hz (Hi-Res Audio Certified)</td>
+</tr>
+<tr class="border-b border-outline-variant/20 bg-surface-container-lowest/50 hover:bg-surface-container transition-colors">
+<td class="p-6 font-headline font-bold uppercase tracking-tight text-on-surface-variant">Impedance</td>
+<td class="p-6 text-on-surface">32 Ohms @ 1kHz</td>
+</tr>
+<tr class="border-b border-outline-variant/20 hover:bg-surface-container transition-colors">
+<td class="p-6 font-headline font-bold uppercase tracking-tight text-on-surface-variant">Sensitivity</td>
+<td class="p-6 text-on-surface">115dB SPL/mW</td>
+</tr>
+<tr class="border-b border-outline-variant/20 bg-surface-container-lowest/50 hover:bg-surface-container transition-colors">
+<td class="p-6 font-headline font-bold uppercase tracking-tight text-on-surface-variant">Microphone Type</td>
+<td class="p-6 text-on-surface">Detachable Hyper-Clear Cardioid</td>
+</tr>
+<tr class="border-b border-outline-variant/20 hover:bg-surface-container transition-colors">
+<td class="p-6 font-headline font-bold uppercase tracking-tight text-on-surface-variant">Weight</td>
+<td class="p-6 text-on-surface">285g (Ultra-Light Chassis)</td>
+</tr>
+<tr class="bg-surface-container-lowest/50 hover:bg-surface-container transition-colors">
+<td class="p-6 font-headline font-bold uppercase tracking-tight text-on-surface-variant">Connectivity</td>
+<td class="p-6 text-on-surface">2.4GHz Wireless, Bluetooth 5.3, 3.5mm Analog</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- Reviews Carousel -->
+<section class="py-24 px-8">
+<h2 class="font-headline text-4xl font-bold tracking-tighter uppercase mb-16 text-center">Field Reports</h2>
+<div class="flex gap-8 overflow-x-auto pb-12 snap-x scrollbar-hide max-w-7xl mx-auto">
+<!-- Review 1 -->
+<div class="min-w-[400px] glass-card p-10 rounded-2xl snap-center relative">
+<div class="flex gap-1 text-primary-container mb-6">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="italic text-lg mb-8 leading-relaxed">"The positional audio in these is cheating. I can hear people approaching before they even appear on my radar. Absolute game changer."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden border border-primary-container">
+<img class="w-full h-full object-cover" data-alt="Close up portrait of a young male gamer with cool lighting on his face" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPmzRY8icld-59O6xkQ6IywkAL68NzSOGbJRlU9azM1rvoB83rfPp_R8KgUGrPPj6eb7uJjini1W_Bl8wCxakGxjkX3RcfoNGlJr5a14WT6tUQoQTt_El1nNLBXcodUnz6kqnAeM5E6MJDhcyL8rXeAXDyLpWqU9inOkTyLuEuP9TjRV3jWbKX6AzXwz1719Cv1CLwteM8h4N0g2_7Ev5qYdlekSqR6YjUGpX7Enc8-6qrGyGOHMG2nNLGmi7Ia6B0KlmoOGBiitnF"/>
+</div>
+<div>
+<p class="font-headline font-bold">@Vortex_Striker</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest">Elite Tier Player</p>
+</div>
+</div>
+</div>
+<!-- Review 2 -->
+<div class="min-w-[400px] glass-card p-10 rounded-2xl snap-center relative">
+<div class="flex gap-1 text-primary-container mb-6">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="italic text-lg mb-8 leading-relaxed">"Battery life is insane. I forgot where my charging cable even is. Plus the ANC actually blocks out my noisy roommates."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden border border-secondary">
+<img class="w-full h-full object-cover" data-alt="Young woman looking at a computer screen with purple ambient light in the room" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQse05-Y1BuaQsUIL81SNboRpIwNnDDHid1nemmJ4VP5vAfKz-vylxZ3QCq5qy93OotQx2sbZkEOHgve9PhYhvo8uWoVNh7lwdWnWHKqm6K-i7we6Mm0FTfh8fpcottx9Xa9cvTFGagoTxi3YsatB77df8Z66o0nZy4PHGMVcd6fbsG3Qn9jlZ05DZMTocFNiGrPiIRUl8IeTbZDbFLNIE03QexwbSfv6t6WD2lNfIxL5QAixd9q86JfXbMPN_CjJtOmuzKJNKE7H5"/>
+</div>
+<div>
+<p class="font-headline font-bold">Lara Croft VR</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest">Pro Streamer</p>
+</div>
+</div>
+</div>
+<!-- Review 3 -->
+<div class="min-w-[400px] glass-card p-10 rounded-2xl snap-center relative">
+<div class="flex gap-1 text-primary-container mb-6">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="italic text-lg mb-8 leading-relaxed">"Best looking headset on the market. The RGB sync with my setup perfectly. It feels like wearing a piece of the future."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden border border-tertiary-container">
+<img class="w-full h-full object-cover" data-alt="Stylish man with beard looking directly at camera with neutral expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHQZYeKlQrWdUrUFT8_rm4vayFahcMkLgp0-92mEFC0Y4QCHAQbAGAnyKHoEQf7mJz9UV5vojXqskoGGb9rDd4ocTpu1f9-GLnPwigKTBb3zGQjPkC3m_FBlF4bCVo3l5Ry0x-AG1gH-UiHJaCDEqjzr6IxcWZ0I1ImAn4wDNI_ONI_LYvYULiowX61gkqOpRrG2fxiEPIzyn8vujz_CXHfRpeSuhzVGvaeazNtyhi4XyOnxlNirWroT9fRYpcduC21_XZ-Dv6Gsk0"/>
+</div>
+<div>
+<p class="font-headline font-bold">TechGuruX</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest">Hardware Reviewer</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Pricing Section -->
+<section class="py-24 px-8 relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-primary-container/5 to-transparent"></div>
+<div class="max-w-5xl mx-auto glass-card p-12 md:p-20 rounded-3xl text-center relative z-10 overflow-hidden">
+<div class="absolute top-0 right-0 p-4">
+<span class="bg-secondary-container text-on-secondary text-[12px] font-headline font-bold uppercase tracking-widest px-4 py-2 rounded-full shadow-[0_0_20px_rgba(182,0,248,0.4)]">Limited Edition</span>
+</div>
+<h2 class="font-headline text-4xl md:text-6xl font-black mb-4 uppercase tracking-tighter">Own the Void</h2>
+<p class="text-on-surface-variant text-xl mb-12">The EDGE MASTER Pro Edition is now available for early adopters.</p>
+<div class="flex flex-col items-center mb-12">
+<span class="text-on-surface-variant line-through text-2xl mb-2">$349.00</span>
+<span class="text-7xl md:text-9xl font-black text-primary-container tracking-tighter drop-shadow-[0_0_20px_rgba(57,255,20,0.3)]">$299.00</span>
+</div>
+<button class="bg-gradient-to-br from-primary-fixed to-primary-container text-on-primary px-16 py-6 font-headline font-bold uppercase tracking-[0.2em] rounded-md shadow-[0_0_40px_rgba(57,255,20,0.4)] hover:scale-105 transition-all active:scale-95 mb-8">
+                Pre-Order Now
+            </button>
+<p class="font-label text-[10px] tracking-widest text-on-surface-variant uppercase">Ships global Dec 2024 • 2-Year Warranty Included</p>
+</div>
+</section>
+<!-- Newsletter -->
+<section class="py-24 px-8 max-w-4xl mx-auto">
+<div class="text-center mb-12">
+<h2 class="font-headline text-3xl font-bold uppercase tracking-tighter mb-4">Join the Network</h2>
+<p class="text-on-surface-variant">Get early access to drops and exclusive technical briefings.</p>
+</div>
+<form class="flex flex-col md:flex-row gap-4">
+<input class="flex-grow bg-surface-container-highest border-none p-5 rounded-md font-label uppercase tracking-widest text-sm focus:ring-1 focus:ring-primary-container transition-all" placeholder="ENTER YOUR ACCESS CODE (EMAIL)" type="email"/>
+<button class="bg-on-surface text-surface px-10 py-5 font-headline font-black uppercase tracking-widest rounded-md hover:bg-primary-container transition-all" type="submit">
+                Authorize
+            </button>
+</form>
+</section>
+<!-- Footer -->
+<footer class="bg-[#131313] w-full border-t border-[#39ff14]/10">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-12 py-16 gap-8">
+<div class="text-lg font-bold text-[#efffe3] font-headline tracking-tighter">
+                SYNTH-EDGE
+            </div>
+<div class="flex gap-12 font-['Manrope'] text-[12px] tracking-[0.1em] uppercase">
+<a class="text-[#e5e2e1]/50 hover:text-[#39FF14] transition-colors focus:ring-1 focus:ring-[#39FF14]" href="#">Support</a>
+<a class="text-[#e5e2e1]/50 hover:text-[#39FF14] transition-colors focus:ring-1 focus:ring-[#39FF14]" href="#">Privacy</a>
+<a class="text-[#e5e2e1]/50 hover:text-[#39FF14] transition-colors focus:ring-1 focus:ring-[#39FF14]" href="#">Terms</a>
+<a class="text-[#e5e2e1]/50 hover:text-[#39FF14] transition-colors focus:ring-1 focus:ring-[#39FF14]" href="#">API</a>
+</div>
+<div class="text-[#e5e2e1]/50 font-['Manrope'] text-[12px] tracking-[0.1em] uppercase">
+                © 2024 SYNTH-EDGE INDUSTRIES. ALL RIGHTS RESERVED.
+            </div>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,96 @@
+.interactive-display {
+    padding: 8rem 0; /* py-32 */
+    position: relative;
+}
+
+.interactive-container {
+    text-align: center;
+    padding: 0 2rem;
+    position: relative;
+    z-index: 10;
+}
+
+.interactive-title {
+    font-family: var(--font-headline);
+    font-size: 3rem;
+    font-weight: 900;
+    margin-bottom: 3rem;
+    letter-spacing: -0.05em;
+    text-transform: uppercase;
+    opacity: 0.3;
+}
+
+@media (min-width: 768px) {
+    .interactive-title {
+        font-size: 4.5rem;
+    }
+}
+
+.interactive-engine {
+    position: relative;
+    max-width: 56rem;
+    margin: 0 auto;
+}
+
+.engine-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, rgba(57, 255, 20, 0.3) 0%, transparent 70%);
+    filter: blur(120px);
+    border-radius: 50%;
+    transform: scale(1.1);
+}
+
+.engine-img {
+    position: relative;
+    z-index: 10;
+    margin: 0 auto;
+    border-radius: 1.5rem;
+    mix-blend-mode: screen;
+    opacity: 0.9;
+    transition: all 1s ease;
+}
+
+.interactive-engine:hover .engine-img {
+    transform: scale(1.05);
+}
+
+.popover {
+    padding: 1rem;
+    border-radius: 0.5rem;
+    text-align: left;
+    display: none;
+}
+
+@media (min-width: 768px) {
+    .popover {
+        display: block;
+        position: absolute;
+    }
+}
+
+.popover-label {
+    font-family: var(--font-label);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--primary-container);
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.popover-value {
+    font-family: var(--font-headline);
+    font-weight: 700;
+}
+
+.driver-popover {
+    top: 50%;
+    left: 0;
+    transform: translate(-50%, -50%);
+}
+
+.mic-popover {
+    bottom: 25%;
+    right: 0;
+    transform: translateX(50%);
+}

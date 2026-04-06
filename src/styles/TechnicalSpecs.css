@@ -1,0 +1,63 @@
+.tech-specs {
+    padding: 6rem 2rem; /* py-24 px-8 */
+    background-color: var(--surface-container-low);
+}
+
+.specs-container {
+    max-width: 56rem;
+    margin: 0 auto;
+}
+
+.specs-title {
+    font-family: var(--font-headline);
+    font-size: 2.25rem;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.specs-table-wrapper {
+    overflow: hidden;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(60, 75, 53, 0.3); /* outline-variant/30 */
+}
+
+.specs-table {
+    width: 100%;
+    text-align: left;
+    border-collapse: collapse;
+}
+
+.spec-row {
+    border-bottom: 1px solid rgba(60, 75, 53, 0.2);
+    transition: background-color 0.3s;
+}
+
+.spec-row:last-child {
+    border-bottom: none;
+}
+
+.spec-row:hover {
+    background-color: var(--surface-container);
+}
+
+.alt-row {
+    background-color: rgba(14, 14, 14, 0.5); /* surface-container-lowest/50 */
+}
+
+.spec-label {
+    padding: 1.5rem;
+    font-family: var(--font-headline);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.025em;
+    color: var(--on-surface-variant);
+    width: 33.333333%;
+}
+
+.spec-value {
+    padding: 1.5rem;
+    color: var(--on-surface);
+}

@@ -1,0 +1,108 @@
+.features-section {
+    padding: 6rem 2rem; /* py-24 px-8 */
+    max-width: 80rem;
+}
+
+.features-grid {
+    display: grid;
+    gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .features-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.feature-hero {
+    position: relative;
+    padding: 2.5rem;
+    border-radius: 0.75rem;
+    overflow: hidden;
+}
+
+@media (min-width: 768px) {
+    .feature-hero {
+        grid-column: span 2 / span 2;
+        grid-row: span 2 / span 2;
+    }
+}
+
+.feature-glow {
+    position: absolute;
+    right: -5rem;
+    bottom: -5rem;
+    width: 20rem;
+    height: 20rem;
+    background-color: rgba(57, 255, 20, 0.1);
+    filter: blur(80px);
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.feature-hero:hover .feature-glow {
+    background-color: rgba(57, 255, 20, 0.2);
+}
+
+.feature-icon {
+    font-size: 2.25rem;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.large-icon {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+}
+
+.primary-color { color: var(--primary-container); }
+.secondary-color { color: var(--secondary); }
+.tertiary-color { color: var(--tertiary-container); }
+.on-surface-color { color: var(--on-surface); }
+
+.feature-title {
+    font-family: var(--font-headline);
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.large-title {
+    font-size: 1.875rem;
+    font-weight: 900;
+    margin-bottom: 1rem;
+}
+
+.feature-desc {
+    color: var(--on-surface-variant);
+    line-height: 1.625;
+    position: relative;
+    z-index: 10;
+}
+
+.small-desc {
+    font-size: 0.875rem;
+}
+
+.feature-bg-img {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 50%;
+    opacity: 0.2;
+    pointer-events: none;
+    filter: grayscale(100%) brightness(150%);
+    z-index: 1;
+}
+
+.feature-card {
+    padding: 2rem;
+    border-radius: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.border-bottom-primary {
+    border-bottom: 2px solid rgba(57, 255, 20, 0.2);
+}

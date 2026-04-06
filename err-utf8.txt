@@ -1,0 +1,35 @@
+﻿node.exe : [31mfailed to load config from C:
+\Users\ommis\Desktop\Gaming_Headphones\stitch
+_gaming_headphone_showcase_ui\vite.config.js
+[39m
+At C:\Program Files\nodejs\npx.ps1:29 char:3
++   & $NODE_EXE $NPX_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified:  
+   ([31mfailed to ....config.js[39m:Strin  
+  g) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandE 
+   rror
+ 
+[31merror during build:
+Error [ERR_MODULE_NOT_FOUND]: Cannot find 
+package '@vitejs/plugin-react' imported from 
+C:\Users\ommis\node_modules\.vite-temp\vite.c
+onfig.js.timestamp-1775400617001-382a9bdf6ae7
+d.mjs
+    at packageResolve 
+(node:internal/modules/esm/resolve:838:9)
+    at moduleResolve 
+(node:internal/modules/esm/resolve:907:18)
+    at defaultResolve 
+(node:internal/modules/esm/resolve:1037:11)
+    at ModuleLoader.defaultResolve 
+(node:internal/modules/esm/loader:650:12)
+    at #cachedDefaultResolve 
+(node:internal/modules/esm/loader:599:25)
+    at ModuleLoader.resolve 
+(node:internal/modules/esm/loader:582:38)
+    at ModuleLoader.getModuleJobForImport 
+(node:internal/modules/esm/loader:241:38)
+    at ModuleJob._link (node:internal/modules
+/esm/module_job:132:49)[39m
